@@ -1,0 +1,131 @@
+{
+  "label": "Target",
+  "groups": [
+    {
+      "label": "Key",
+      "settings": [
+        {"key": "key.eye", "type": "text", "default": "LCONTROL", "max": 32, "label": "Key of the eye"},
+        {"key": "key.mode", "type": "select", "default": "hold", "options": [{"value": "hold", "label": "Hold"}, {"value": "toggle", "label": "Press once"}], "player": true, "label": "Hold the key or press it once"},
+        {"key": "settings.command", "type": "text", "default": "eye", "max": 32, "label": "Command for the own settings"}
+      ]
+    },
+    {
+      "label": "Eye",
+      "settings": [
+        {"key": "eye.style", "type": "select", "default": "eye", "options": [{"value": "eye", "label": "Eye"}, {"value": "almond", "label": "Almond eye"}, {"value": "iris", "label": "Iris"}, {"value": "cat", "label": "Cat eye"}, {"value": "lashes", "label": "Lashes"}, {"value": "robot", "label": "Robot eye"}, {"value": "scan", "label": "Eye in a frame"}, {"value": "dot", "label": "Dot"}, {"value": "ring", "label": "Ring"}, {"value": "target", "label": "Ring and dot"}, {"value": "crosshair", "label": "Crosshair"}, {"value": "plus", "label": "Plus"}, {"value": "brackets", "label": "Corners"}, {"value": "hexagon", "label": "Hexagon"}, {"value": "diamond", "label": "Diamond"}, {"value": "triangle", "label": "Triangle"}, {"value": "hand", "label": "Hand"}, {"value": "none", "label": "Nothing"}], "player": true, "label": "Eye"},
+        {"key": "eye.found", "type": "select", "default": "same", "options": [{"value": "same", "label": "The same"}, {"value": "eye", "label": "Eye"}, {"value": "almond", "label": "Almond eye"}, {"value": "iris", "label": "Iris"}, {"value": "cat", "label": "Cat eye"}, {"value": "lashes", "label": "Lashes"}, {"value": "robot", "label": "Robot eye"}, {"value": "scan", "label": "Eye in a frame"}, {"value": "dot", "label": "Dot"}, {"value": "ring", "label": "Ring"}, {"value": "target", "label": "Ring and dot"}, {"value": "crosshair", "label": "Crosshair"}, {"value": "plus", "label": "Plus"}, {"value": "brackets", "label": "Corners"}, {"value": "hexagon", "label": "Hexagon"}, {"value": "diamond", "label": "Diamond"}, {"value": "triangle", "label": "Triangle"}, {"value": "hand", "label": "Hand"}, {"value": "none", "label": "Nothing"}], "player": true, "label": "Eye over a target"},
+        {"key": "eye.image", "type": "text", "default": "", "max": 200, "label": "Own picture"},
+        {"key": "eye.imageFound", "type": "text", "default": "", "max": 200, "label": "Own picture over a target"},
+        {"key": "eye.size", "type": "number", "default": 30, "min": 12, "max": 120, "step": 2, "integer": true, "unit": "px", "player": true, "label": "Size"},
+        {"key": "eye.thickness", "type": "number", "default": 1.6, "min": 0.5, "max": 4, "step": 0.1, "player": true, "label": "Line width"},
+        {"key": "eye.filled", "type": "boolean", "default": false, "player": true, "label": "Filled shapes"},
+        {"key": "eye.colour", "type": "colour", "default": "#f5f5f6", "player": true, "label": "Colour"},
+        {"key": "eye.colourFound", "type": "colour", "default": "", "auto": true, "player": true, "label": "Colour over a target"},
+        {"key": "eye.opacity", "type": "number", "default": 80, "min": 10, "max": 100, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Opacity"},
+        {"key": "eye.grow", "type": "number", "default": 112, "min": 100, "max": 200, "step": 2, "integer": true, "unit": "%", "player": true, "label": "Size over a target"},
+        {"key": "eye.animation", "type": "select", "default": "none", "options": [{"value": "none", "label": "None"}, {"value": "pulse", "label": "Pulse"}, {"value": "blink", "label": "Blink"}, {"value": "spin", "label": "Turn"}, {"value": "bounce", "label": "Bounce"}], "player": true, "label": "Movement over a target"},
+        {"key": "eye.shadow", "type": "boolean", "default": true, "player": true, "label": "Shadow"},
+        {"key": "eye.x", "type": "number", "default": 50, "min": 5, "max": 95, "step": 1, "integer": true, "unit": "%", "player": true, "label": "Position across"},
+        {"key": "eye.y", "type": "number", "default": 50, "min": 5, "max": 95, "step": 1, "integer": true, "unit": "%", "player": true, "label": "Position down"}
+      ]
+    },
+    {
+      "label": "List",
+      "settings": [
+        {"key": "list.layout", "type": "select", "default": "list", "options": [{"value": "list", "label": "List"}, {"value": "compact", "label": "Small list"}, {"value": "icons", "label": "Icons"}, {"value": "wheel", "label": "Circle"}], "player": true, "label": "Layout"},
+        {"key": "list.side", "type": "select", "default": "right", "options": [{"value": "right", "label": "Right"}, {"value": "left", "label": "Left"}, {"value": "above", "label": "Above"}, {"value": "below", "label": "Below"}], "player": true, "label": "Side"},
+        {"key": "list.gap", "type": "number", "default": 28, "min": 8, "max": 200, "step": 2, "integer": true, "unit": "px", "player": true, "label": "Distance from the eye"},
+        {"key": "list.size", "type": "number", "default": 100, "min": 70, "max": 150, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Size"},
+        {"key": "list.opacity", "type": "number", "default": 90, "min": 30, "max": 100, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Panel darkness"},
+        {"key": "list.rows", "type": "number", "default": 8, "min": 3, "max": 20, "step": 1, "integer": true, "player": true, "label": "Rows before it scrolls"},
+        {"key": "list.icons", "type": "boolean", "default": true, "player": true, "label": "Icons"},
+        {"key": "list.numbers", "type": "boolean", "default": true, "player": true, "label": "Numbers"},
+        {"key": "list.unavailable", "type": "boolean", "default": false, "label": "Show what is not available"}
+      ]
+    },
+    {
+      "label": "Choosing",
+      "settings": [
+        {"key": "choose.mode", "type": "select", "default": "cursor", "options": [{"value": "cursor", "label": "With the cursor"}, {"value": "direct", "label": "With the wheel"}], "player": true, "label": "How to choose"},
+        {"key": "choose.button", "type": "select", "default": "left", "options": [{"value": "left", "label": "Left"}, {"value": "right", "label": "Right"}], "player": true, "label": "Mouse button"},
+        {"key": "choose.single", "type": "boolean", "default": false, "player": true, "label": "Pick a single option at once"},
+        {"key": "choose.quick", "type": "boolean", "default": false, "player": true, "label": "Number keys without the cursor"},
+        {"key": "choose.stay", "type": "boolean", "default": false, "player": true, "label": "Stay open after choosing"}
+      ]
+    },
+    {
+      "label": "Looking",
+      "settings": [
+        {"key": "aim.distance", "type": "number", "default": 7, "min": 1, "max": 30, "step": 0.5, "unit": "m", "label": "Farthest target"},
+        {"key": "aim.reach", "type": "number", "default": 2, "min": 0.5, "max": 30, "step": 0.5, "unit": "m", "label": "Reach of an option"},
+        {"key": "aim.interval", "type": "number", "default": 100, "min": 30, "max": 500, "step": 10, "integer": true, "unit": "ms", "label": "Time between two looks"},
+        {"key": "aim.assist", "type": "number", "default": 0, "min": 0, "max": 1, "step": 0.05, "unit": "m", "label": "Help with aiming"},
+        {"key": "aim.bone", "type": "number", "default": 1.25, "min": 0.2, "max": 3, "step": 0.05, "unit": "m", "label": "Reach around a bone"}
+      ]
+    },
+    {
+      "label": "Not usable while",
+      "settings": [
+        {"key": "block.dead", "type": "boolean", "default": true, "label": "Dead"},
+        {"key": "block.cuffed", "type": "boolean", "default": true, "label": "Cuffed"},
+        {"key": "block.vehicle", "type": "boolean", "default": false, "label": "In a vehicle"},
+        {"key": "block.swimming", "type": "boolean", "default": false, "label": "Swimming"},
+        {"key": "block.busy", "type": "boolean", "default": true, "label": "Busy"},
+        {"key": "block.checks", "type": "text", "default": "", "max": 200, "label": "Other scripts that say no"}
+      ]
+    },
+    {
+      "label": "Highlight",
+      "settings": [
+        {"key": "highlight.enabled", "type": "boolean", "default": false, "player": true, "label": "Mark the target"},
+        {"key": "highlight.colour", "type": "colour", "default": "", "auto": true, "player": true, "label": "Colour"}
+      ]
+    },
+    {
+      "label": "Marks",
+      "settings": [
+        {"key": "markers.style", "type": "select", "default": "dot", "options": [{"value": "dot", "label": "Dot"}, {"value": "ring", "label": "Ring"}, {"value": "diamond", "label": "Diamond"}, {"value": "square", "label": "Square"}, {"value": "none", "label": "None"}], "player": true, "label": "Marks on places"},
+        {"key": "markers.when", "type": "select", "default": "open", "options": [{"value": "open", "label": "While the eye is open"}, {"value": "always", "label": "Always"}], "label": "When they show"},
+        {"key": "markers.range", "type": "number", "default": 10, "min": 2, "max": 50, "step": 1, "integer": true, "unit": "m", "label": "How far"},
+        {"key": "markers.max", "type": "number", "default": 24, "min": 1, "max": 64, "step": 1, "integer": true, "label": "At most"},
+        {"key": "markers.size", "type": "number", "default": 14, "min": 6, "max": 60, "step": 2, "integer": true, "unit": "px", "player": true, "label": "Size"},
+        {"key": "markers.colour", "type": "colour", "default": "#f5f5f6", "player": true, "label": "Colour"},
+        {"key": "markers.colourFound", "type": "colour", "default": "", "auto": true, "player": true, "label": "Colour of the place looked at"}
+      ]
+    },
+    {
+      "label": "Vehicle doors",
+      "settings": [
+        {"key": "doors.enabled", "type": "boolean", "default": true, "label": "Doors, hood and trunk"},
+        {"key": "doors.distance", "type": "number", "default": 2, "min": 1, "max": 5, "step": 0.5, "unit": "m", "label": "Reach"}
+      ]
+    },
+    {
+      "label": "Sound",
+      "settings": [
+        {"key": "sound.enabled", "type": "boolean", "default": true, "player": true, "label": "Sounds"},
+        {"key": "sound.volume", "type": "number", "default": 20, "min": 0, "max": 100, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Volume"}
+      ]
+    },
+    {
+      "label": "Screen",
+      "settings": [
+        {"key": "screen.accent", "type": "colour", "default": "", "auto": true, "player": true, "label": "Colour"},
+        {"key": "screen.motion", "type": "boolean", "default": true, "player": true, "label": "Movement"}
+      ]
+    },
+    {
+      "label": "Other scripts",
+      "settings": [
+        {"key": "names.also", "type": "text", "default": "", "max": 200, "label": "Other names"}
+      ]
+    },
+    {
+      "label": "Developers",
+      "settings": [
+        {"key": "debug.enabled", "type": "boolean", "default": false, "label": "Show what is found"},
+        {"key": "debug.range", "type": "number", "default": 60, "min": 10, "max": 300, "step": 10, "integer": true, "unit": "m", "label": "Range of the outlines"}
+      ]
+    }
+  ]
+}

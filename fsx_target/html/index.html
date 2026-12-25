@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- The eye where the player looks, the options beside it, and the player's
+     own settings on the right. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>fsx_target</title>
+  <link rel="stylesheet" href="https://cfx-nui-fsx_lib/modules/style/kit/kit.css">
+  <link rel="stylesheet" href="./css/eye.css">
+  <link rel="stylesheet" href="./css/list.css">
+  <link rel="stylesheet" href="./css/drawer.css">
+  <script type="importmap">
+    { "imports": { "fsx-lib/": "https://cfx-nui-fsx_lib/modules/style/kit/" } }
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main id="spot" class="spot" hidden>
+    <div id="eye" class="eye"></div>
+    <div id="list" class="list" role="listbox" hidden></div>
+  </main>
+  <pre id="debug" class="debug" hidden></pre>
+  <aside id="drawer" class="drawer" hidden>
+    <header class="drawer-head"><h2 class="title" data-text="drawer.title"></h2><button id="drawer-close" class="corner" type="button"></button></header>
+    <div id="drawer-body" class="drawer-body"></div>
+    <footer class="drawer-foot"><button id="drawer-reset" class="act" type="button" data-text="drawer.reset"></button></footer>
+  </aside>
+</body>
+</html>
