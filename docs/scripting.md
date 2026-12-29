@@ -79,8 +79,10 @@ exports.fsx_target:remove(id)
 | `getTarget()` | What the player looks at: `{ entity, netId, model, type, coords, distance, options }`, or `nil`. `options` is how many show |
 | `getTargetOptions(entity)` | What scripts added for an entity: `{ global, model, entity, localEntity }`, each a list of options |
 | `zoneExists(id)` or `zoneExists(name)` | `true` or `false` |
+| `exists(id)` | `true` while something of this add is left |
 | `disableTargeting(on)` | Nothing. `true` closes the eye and keeps it shut until your script says `false` or stops |
 | `open()`, `close()` | `true` if it opened or closed |
+| `setCursor(on)` | `true` if the cursor went into the list, or out of it |
 | `openSettings()` | `true` if the [player's settings](controls.md#your-own-eye) opened, `false` if [you locked them](configuration.md#one-eye-for-everyone) or another menu is open |
 
 ```lua
@@ -122,8 +124,10 @@ exports.fsx_target:addPolyZone({
 | `points` | poly | | 3 to 64 corners, in order |
 | `thickness` | poly | 4 | Height in metres, half above and half below the points |
 | `minZ`, `maxZ` | poly | | Bottom and top, instead of `thickness` |
+| `anyHeight` | all | `false` | No top and no bottom. `minZ` or `maxZ` beside it limits one side |
 | `options` | all | | One option or a list |
 | `name` | all | | For `removeZone` and `zoneExists` |
+| `through` | all | false | Also counts when the player looks through it at something behind, as with the bars of a cell |
 | `marker` | all | `true` | Show a [mark](configuration.md#marks) while the player can use the zone |
 | `debug` | all | `false` | Outline this zone |
 

@@ -13,21 +13,21 @@ export const pictureOf = (v) => (typeof v === 'string' && /^(https?|nui):\/\/[^\
 
 export function settingsOf(raw) {
   const { eye = {}, list = {}, choose = {}, sound = {}, screen = {} } = raw !== null && typeof raw === 'object' ? raw : {};
-  const style = styleName(eye.style);
+  const style = styleName(eye.style, 'brackets');
   const image = pictureOf(eye.image);
   return Object.freeze({
     style,
     found: styleName(eye.found, style),
     image,
     imageFound: pictureOf(eye.imageFound) || image,
-    size: num(eye.size, 30, 12, 120),
-    thickness: num(eye.thickness, 1.6, 0.5, 4),
+    size: num(eye.size, 22, 12, 120),
+    thickness: num(eye.thickness, 1.2, 0.5, 4),
     filled: bool(eye.filled, false),
     colour: colour(eye.colour) || '#f5f5f6',
-    colourFound: colour(eye.colourFound),
+    colourFound: colour(eye.colourFound ?? '#f5f5f6'),
     opacity: num(eye.opacity, 80, 10, 100),
-    grow: num(eye.grow, 112, 100, 200),
-    animation: one(eye.animation, 'none', 'pulse', 'blink', 'spin', 'bounce'),
+    grow: num(eye.grow, 104, 100, 200),
+    animation: one(eye.animation, 'spin', 'none', 'pulse', 'blink', 'bounce'),
     shadow: bool(eye.shadow, true),
     x: num(eye.x, 50, 5, 95),
     y: num(eye.y, 50, 5, 95),

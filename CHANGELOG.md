@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- New default eye: smaller brackets that turn over a target. Lines in `settings.cfg` and choices of players stay.
+- Zones: `anyHeight = true` leaves out the height.
+- `exists(id)` and `setCursor(on)`.
+- The eye finds plants, wire fences and glass that have options, when there is nothing to choose behind them.
+- [Older functions](docs/migrating.md#older-functions): 7 metres without a distance, zones without a height, a zone takes the place of one with its name, `RemoveZone` for entity zones, `AddComboZone`, `AddGlobalType`, options as a map, `job = 'all'`, and `addCheck` for fields of your own.
+- Zones: `through = true` also counts when the player looks through the zone at something behind it, as with the bars of a cell.
+
 ## 0.1.0
 
 First version. Needs FSX Core 1.0 and fsx_lib 0.1.0 or newer.

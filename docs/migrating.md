@@ -47,17 +47,21 @@ Scripts that hand over `{ options = { ... }, distance = 2.0 }` use functions wit
 
 | Function | |
 |---|---|
-| `AddCircleZone(name, centre, radius, more, targets)` | |
-| `AddBoxZone(name, centre, length, width, more, targets)` | `more`: `heading`, `minZ`, `maxZ`, `debugPoly` |
+| `AddCircleZone(name, centre, radius, more, targets)` | `more`: `useZ`, `debugPoly`. Without `useZ = true` the height does not count |
+| `AddBoxZone(name, centre, length, width, more, targets)` | `more`: `heading`, `minZ`, `maxZ`, `debugPoly`. Without `minZ` or `maxZ` there is no limit on that side |
 | `AddPolyZone(name, points, more, targets)` | `more`: `minZ`, `maxZ`, `debugPoly` |
+| `AddComboZone(zones, more, targets)` | `more.name`. Each zone is a table with `center` and `radius`, with `center`, `length` and `width`, or with `points` |
 | `AddTargetEntity(entities, targets)`, `AddEntityZone(name, entity, more, targets)` | |
 | `AddTargetModel(models, targets)` | |
 | `AddTargetBone(bones, targets)` | On all vehicles |
 | `Ped(targets)`, `Player(targets)`, `Vehicle(targets)`, `Object(targets)` | Also as `AddGlobalPed` and so on |
+| `AddGlobalType(type, targets)`, `RemoveGlobalType(type, labels)` | 1 for people, 2 for vehicles, 3 for objects |
 | `RemoveZone(name)`, `RemoveTargetEntity(entities, labels)`, `RemoveTargetModel(models, labels)`, `RemoveTargetBone(bones, labels)`, `RemovePed(labels)`, `RemovePlayer(labels)`, `RemoveVehicle(labels)`, `RemoveObject(labels)` | Also as `RemoveGlobalPed` and so on |
-| `AllowTargeting(on)`, `IsTargetActive()`, `IsTargetSuccess()` | |
+| `AllowTargeting(on)`, `DisableTarget(on)`, `IsTargetActive()`, `IsTargetSuccess()` | |
 
-Their options can have `label`, `icon`, `event`, `type` (`client`, `server` or `command`), `action`, `canInteract(entity, distance, option)`, `job`, `gang`, `excludejob`, `excludegang`, `item`, `required_item`, `num` and `distance`.
+A zone with a name that is there already takes its place.
+
+Their options can have `label`, `icon`, `event`, `type` (`client`, `server` or `command`), `action`, `canInteract(entity, distance, option)`, `job`, `gang`, `excludejob`, `excludegang`, `item`, `required_item`, `num` and `distance`. `job = 'all'` is for everyone. The smaller `distance` of the option and its target counts, and 7 metres (`aim.distance`) without one.
 
 ```lua
 exports.fsx_target:AddTargetModel({ 'prop_atm_01' }, {
@@ -66,14 +70,26 @@ exports.fsx_target:AddTargetModel({ 'prop_atm_01' }, {
 })
 ```
 
+### Other fields
+
+Options may have fields that this package does not know, such as `jobType`. A client script can say how one is checked:
+
+```lua
+exports.fsx_target:addCheck('jobType', function(value, entity, distance, option)
+    return value == myJobType()
+end)
+```
+
+The options with this field show when the function returns `true`. It counts for the older functions only, and until your script stops.
+
 ## What is different
 
 | | Here |
 |---|---|
-| Reach without `distance` | 2 metres. For another reach, set `aim.reach` in the [settings](configuration.md#looking) |
+| Reach without `distance` | 2 metres, and 7 for the older functions. For another reach, set `aim.reach` in the [settings](configuration.md#looking) |
 | Farthest reach | 7 metres. For options with a larger `distance`, set `aim.distance` |
 | `entity` in a server event | The network ID, or 0 |
 | Groups and items | From the core. Their names must be those of your groups and items in `fsx.toml` |
-| `citizenid`, `jobType` in an option | Not known. The option stays hidden and the F8 console names it. Use `canInteract` |
+| `citizenid`, `jobType` in an option | Not known. The option stays hidden and the F8 console names it. Use `canInteract`, or [say how to check it](#other-fields) |
 | Functions that make people, such as `SpawnPed` | Not there. Create the person in your script and use `addLocalEntity` |
 | A server event with an `entity` as handle | Use `NetworkGetEntityFromNetworkId` or [`checkEntity`](scripting.md#checks-on-the-server) |

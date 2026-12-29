@@ -57,6 +57,7 @@ end
 function api.removeZone(which) return registry:removeZone(which) end
 function api.zoneExists(which) return #registry:findZones(which) > 0 end
 function api.remove(id) return registry:remove(id) end
+function api.exists(id) return registry.records[math.tointeger(id) or false] ~= nil end
 function api.replace(id, options)
     return result('replace', registry:replace(id, options))
 end
@@ -102,5 +103,7 @@ end
 function api.isActive() return eye.held end
 function api.open() return eye.open() end
 function api.close() return eye.close() end
+--- Put the cursor in the list, or take it out; the eye stays open.
+function api.setCursor(on) return (on == true and eye.focus or eye.blur)() end
 function api.disableTargeting(on) eye.disable(caller(), on) end
 function api.openSettings() return TargetPage.openDrawer() end

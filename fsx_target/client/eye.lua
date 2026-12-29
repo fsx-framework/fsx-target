@@ -116,9 +116,8 @@ local function append(out, list, anywhere)
 end
 
 --- Every option of the target: the entity's own, its network ID's, its
---- model's, its type's, each zone's around the point, then those that show
---- everywhere.
-local function candidates(target)
+--- model's, its type's and each zone's around the point.
+local function offers(target)
     local out = {}
     if target.entity then
         append(out, registry:lookup('entity', target.entity))
@@ -129,6 +128,12 @@ local function candidates(target)
     if not target.nothing then
         for _, zone in ipairs(registry:zonesAt(target.coords)) do append(out, registry:lookup('zone', zone.id)) end
     end
+    return out
+end
+
+--- Those, then the options that show everywhere.
+local function candidates(target)
+    local out = offers(target)
     append(out, registry:lookup('any', 'all'), true)
     return out
 end
@@ -154,6 +159,18 @@ local function find()
     local coords, entity = TargetGame.look(ped, me)
     local target = coords and TargetGame.target(coords, entity, me)
     if target and target.distance > Config.aim.distance then target = nil end
+    if not (target and target.entity) then
+        -- Between the bars of a door: the zone counts, not the wall behind.
+        local a, b = TargetGame.line(me)
+        local at = registry:crossed(a, coords or b, me, Config.aim.distance)
+        if at and #registry:zonesAt(target and target.coords or b) == 0 then target = TargetGame.target(at, 0, me) end
+    end
+    if not target or #offers(target) == 0 then
+        -- a plant or a wire fence before it may have some
+        local at, thing = TargetGame.lookAtAll(ped, me)
+        local other = at and TargetGame.target(at, thing, me)
+        if other and other.distance <= Config.aim.distance and #offers(other) > 0 then return other, me end
+    end
     if Config.aim.assist > 0 and not (target and (target.entity or #registry:zonesAt(target.coords) > 0)) then
         local at, wide = TargetGame.lookWide(ped, me, Config.aim.assist)
         local other = at and TargetGame.target(at, wide, me)
@@ -345,7 +362,7 @@ answer('back', eye.back)
 answer('blur', eye.blur)
 answer('close', eye.close)
 
-AddEventHandler('onClientResourceStop', function(name)
+AddEventHandler('onResourceStop', function(name)
     if name == RES then
         TargetMarkers.highlight(nil)
         if eye.cursor or TargetPage.drawer then SetNuiFocus(false, false) end

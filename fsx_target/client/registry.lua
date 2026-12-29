@@ -129,6 +129,18 @@ function TargetRegistry:zonesAt(p)
     return around(self, p, 0.0, function(zone) return TargetShapes.contains(zone.shape, p) end)
 end
 
+--- Where the line from `a` to `b` crosses the nearest zone with `through`
+--- within `range` metres of `me`, or nil.
+function TargetRegistry:crossed(a, b, me, range)
+    local best, gap
+    for _, zone in ipairs(around(self, me, range, function(z) return z.through end)) do
+        local p = TargetShapes.crossed(zone.shape, a, b)
+        local d = p and TargetFilter.distance(me, p)
+        if d and d <= range and (not gap or d < gap) then best, gap = p, d end
+    end
+    return best
+end
+
 --- Zones whose middle is within `range` metres of `p`, by ID.
 function TargetRegistry:zonesNear(p, range)
     return around(self, p, range, function(zone)
@@ -224,7 +236,7 @@ function TargetRegistry:addZone(kind, def, owner)
     if not checked then return nil, problem end
     local id = self:allocate()
     local zone = {
-        id = id, name = def.name, shape = shape, debug = def.debug == true, owner = owner,
+        id = id, name = def.name, shape = shape, debug = def.debug == true, owner = owner, through = def.through == true,
         marker = def.marker ~= false and def.drawSprite ~= false,
     }
     place(self, zone)

@@ -9,6 +9,10 @@
 --   poly    { points, minZ?, maxZ?, thickness? }  points in order around
 --           the outline (3 to 64); without minZ and maxZ the prism spans
 --           `thickness` (default 4 m) around the points' mean height
+--
+-- With `anyHeight = true` a zone has no top and no bottom: only the place on
+-- the ground counts, and `minZ` or `maxZ` alone may limit one side. Its
+-- middle and outline then lie at the height that is known, or 0.
 
 TargetShapes = {}
 
@@ -120,11 +124,36 @@ end
 
 local BUILD = { sphere = sphere, box = box, poly = poly }
 
+--- `v` with the height `z` when it has none.
+local function raised(v, z)
+    local p = point(v, true)
+    return p and { x = p.x, y = p.y, z = p.z or z } or v
+end
+
+--- The shape of a zone with `anyHeight`.
+local function tall(fn, def)
+    local low, high = def.minZ, def.maxZ
+    if (low ~= nil and not finite(low)) or (high ~= nil and not finite(high)) or (low and high and high < low) then
+        return nil, 'minZ and maxZ must be numbers, minZ <= maxZ'
+    end
+    local z = low or high or 0.0
+    local copy = { coords = raised(def.coords, z), radius = def.radius, size = def.size, rotation = def.rotation }
+    if type(def.points) == 'table' then
+        copy.points = {}
+        for i, p in ipairs(def.points) do copy.points[i] = raised(p, z) end
+    end
+    local shape, problem = fn(copy)
+    if not shape then return nil, problem end
+    shape.tall, shape.low, shape.high = true, low, high
+    return shape
+end
+
 --- A checked shape of `kind` from a zone definition, or nil and why.
 function TargetShapes.build(kind, def)
     local fn = BUILD[kind]
     if not fn then return nil, 'unknown zone kind' end
     if type(def) ~= 'table' then return nil, 'the zone must be a table' end
+    if def.anyHeight == true then return tall(fn, def) end
     return fn(def)
 end
 
@@ -147,6 +176,10 @@ TargetShapes.insidePolygon = insidePolygon
 function TargetShapes.contains(shape, p)
     local c = shape.center
     local dx, dy, dz = p.x - c.x, p.y - c.y, p.z - c.z
+    if shape.tall then
+        if (shape.low and p.z < shape.low) or (shape.high and p.z > shape.high) then return false end
+        dz = 0.0
+    end
     if dx * dx + dy * dy + dz * dz > shape.bound * shape.bound + 1e-9 then
         return false
     end
@@ -160,12 +193,24 @@ function TargetShapes.contains(shape, p)
         local ly = -dx * shape.sin + dy * shape.cos
         return math.abs(lx) <= h.x + 1e-9 and math.abs(ly) <= h.y + 1e-9
     end
-    if p.z < shape.minZ or p.z > shape.maxZ then return false end
+    if not shape.tall and (p.z < shape.minZ or p.z > shape.maxZ) then return false end
     return insidePolygon(shape.points, p.x, p.y)
 end
 
 local function at(x, y, z)
     return { x = x, y = y, z = z }
+end
+
+--- The point of the line from `a` to `b` that is nearest to the middle of
+--- `shape`, when it lies inside.
+function TargetShapes.crossed(shape, a, b)
+    local c = shape.center
+    local dx, dy, dz = b.x - a.x, b.y - a.y, b.z - a.z
+    local long = dx * dx + dy * dy + dz * dz
+    local t = long > 0 and ((c.x - a.x) * dx + (c.y - a.y) * dy + (c.z - a.z) * dz) / long or 0
+    t = math.max(0, math.min(1, t))
+    local p = at(a.x + dx * t, a.y + dy * t, a.z + dz * t)
+    return TargetShapes.contains(shape, p) and p or nil
 end
 
 --- The corners of a box: bottom four, then top four, counter-clockwise.

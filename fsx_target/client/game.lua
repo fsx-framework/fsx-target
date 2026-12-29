@@ -41,6 +41,8 @@ local function line(me)
     return from, { x = from.x + dir.x * reach, y = from.y + dir.y * reach, z = from.z + dir.z * reach }
 end
 
+TargetGame.line = line
+
 --- The object set into the wall that the ray from `a` to `b` met at `wall`,
 --- and where. Cash machines are such objects: the wall of some buildings
 --- lies just before them, and others are seen through at the screen.
@@ -64,6 +66,16 @@ function TargetGame.look(ped, me)
         if at then return at, object end
     end
     return vec(coords), entity or 0
+end
+
+--- The first thing on the ray's way whatever it is made of, or nil. `look`
+--- goes through glass, leaves and wire to what is behind them.
+function TargetGame.lookAtAll(ped, me)
+    local a, b = line(me)
+    local probe = StartExpensiveSynchronousShapeTestLosProbe(a.x, a.y, a.z, b.x, b.y, b.z, FLAGS, ped, SOLID)
+    local _, hit, coords, _, entity = GetShapeTestResult(probe)
+    if not yes(hit) or not TYPES[GetEntityType(entity or 0)] then return nil end
+    return vec(coords), entity
 end
 
 --- Whether the world is between the camera at `a` and the point `b`.

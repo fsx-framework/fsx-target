@@ -65,18 +65,18 @@ The key itself is a setting of the game. Players can always change it there.
 
 | Setting | Default | Values | Players | Meaning |
 |---|---|---|---|---|
-| `eye.style` | `eye` | `eye`, `almond`, `iris`, `cat`, `lashes`, `robot`, `scan`, `dot`, `ring`, `target`, `crosshair`, `plus`, `brackets`, `hexagon`, `diamond`, `triangle`, `hand`, `none` | yes | The [shape](#shapes) |
+| `eye.style` | `brackets` | `eye`, `almond`, `iris`, `cat`, `lashes`, `robot`, `scan`, `dot`, `ring`, `target`, `crosshair`, `plus`, `brackets`, `hexagon`, `diamond`, `triangle`, `hand`, `none` | yes | The [shape](#shapes) |
 | `eye.found` | `same` | `same`, `eye`, `almond`, `iris`, `cat`, `lashes`, `robot`, `scan`, `dot`, `ring`, `target`, `crosshair`, `plus`, `brackets`, `hexagon`, `diamond`, `triangle`, `hand`, `none` | yes | The shape over a target. `same` keeps `eye.style` |
 | `eye.image` | empty | an address |  | [Your own picture](#your-own-picture) instead of the shape |
 | `eye.imageFound` | empty | an address |  | Another picture over a target. Empty keeps `eye.image` |
-| `eye.size` | `30` | 12–120 px | yes | Size on a 1080p screen, in pixels |
-| `eye.thickness` | `1.6` | 0.5–4 | yes | How thick the lines are |
+| `eye.size` | `22` | 12–120 px | yes | Size on a 1080p screen, in pixels |
+| `eye.thickness` | `1.2` | 0.5–4 | yes | How thick the lines are |
 | `eye.filled` | `false` | `true`, `false` | yes | Fill the closed shapes |
 | `eye.colour` | `#f5f5f6` | `#rrggbb` | yes | Colour while there is nothing to choose |
-| `eye.colourFound` | empty | `#rrggbb` or empty | yes | Colour over something with options. Empty uses the colour of the server |
+| `eye.colourFound` | `#f5f5f6` | `#rrggbb` or empty | yes | Colour over something with options. Empty uses the colour of the server |
 | `eye.opacity` | `80` | 10–100 % | yes | Opacity while there is nothing to choose. Over a target it is always 100 |
-| `eye.grow` | `112` | 100–200 % | yes | How large the eye is over a target |
-| `eye.animation` | `none` | `none`, `pulse`, `blink`, `spin`, `bounce` | yes | What the eye does over a target |
+| `eye.grow` | `104` | 100–200 % | yes | How large the eye is over a target |
+| `eye.animation` | `spin` | `none`, `pulse`, `blink`, `spin`, `bounce` | yes | What the eye does over a target |
 | `eye.shadow` | `true` | `true`, `false` | yes | A soft shadow, for bright places |
 | `eye.x` | `50` | 5–95 % | yes | Position from the left of the screen. The game always looks at the middle |
 | `eye.y` | `50` | 5–95 % | yes | Position from the top of the screen |
